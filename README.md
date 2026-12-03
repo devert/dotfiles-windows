@@ -72,3 +72,13 @@ With Developer Mode still on, run the script.
 ```
 
 An existing `.gitconfig` is renamed to a `.bak` file next to it.
+
+## Install Claude
+
+With Developer Mode still on, run the script. It installs Claude Desktop, then links the Claude Code settings.
+
+```powershell
+& "$HOME\.dotfiles\claude\install.ps1"
+```
+
+An existing `settings.json` is renamed to a `.bak` file next to it.
