@@ -20,6 +20,14 @@ winget install --id Microsoft.PowerShell --exact --source winget
 
 Restart Windows Terminal. Press `Ctrl+,` to open its settings. Select **Startup**, set **Default profile** to **PowerShell** and save. Then open a new tab.
 
+## Install 1Password
+
+```powershell
+winget install --id AgileBits.1Password --exact --source winget
+```
+
+Open 1Password and sign in.
+
 ## Install Git
 
 ```powershell
