@@ -62,3 +62,13 @@ Turn on Developer Mode (search for **Developer Mode** in Windows Settings), whic
 ```
 
 The script links the profile and `powershell.config.json`. An existing file is renamed to a `.bak` file next to it. Restart the terminal to load the linked files.
+
+## Link the Git config
+
+With Developer Mode still on, run the script.
+
+```powershell
+& "$HOME\.dotfiles\git\link-gitconfig.ps1"
+```
+
+An existing `.gitconfig` is renamed to a `.bak` file next to it.
