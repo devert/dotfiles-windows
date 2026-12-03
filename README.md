@@ -10,6 +10,16 @@ Run all commands in PowerShell from Windows Terminal, which Windows 11 includes.
 2. Install the latest driver for your graphics card from [NVIDIA](https://www.nvidia.com/en-us/drivers/), [AMD](https://www.amd.com/en/support/download/drivers.html) or [Intel](https://www.intel.com/content/www/us/en/download-center/home.html).
 3. Open **Microsoft Store > Downloads** and update all apps. This step updates [WinGet](https://learn.microsoft.com/en-us/windows/package-manager/winget/), the Windows package manager.
 
+## Install PowerShell 7
+
+Install this first. The remaining steps and the scripts in this repo need PowerShell 7, and Windows 11 includes only the older Windows PowerShell 5.1.
+
+```powershell
+winget install --id Microsoft.PowerShell --exact --source winget
+```
+
+Restart Windows Terminal. Press `Ctrl+,` to open its settings. Select **Startup**, set **Default profile** to **PowerShell** and save. Then open a new tab.
+
 ## Install Git
 
 ```powershell
@@ -33,17 +43,22 @@ cd "$HOME\.dotfiles"
 
 [Scoop](https://scoop.sh/) is a package manager for command-line tools. It installs them in your user folder.
 
+The script installs Scoop, then [zoxide](https://github.com/ajeetdsouza/zoxide), which the PowerShell profile uses. The first command makes sure PowerShell can run local scripts.
+
 ```powershell
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
-Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression
 ```
-
-## Install PowerShell 7
-
-Windows 11 includes an older version, Windows PowerShell 5.1.
 
 ```powershell
-winget install --id Microsoft.PowerShell --exact --source winget
+& "$HOME\.dotfiles\scoop\install.ps1"
 ```
 
-Restart Windows Terminal. Press `Ctrl+,` to open its settings. Select **Startup** and set **Default profile** to **PowerShell**.
+## Link the PowerShell profile and config
+
+Turn on Developer Mode (search for **Developer Mode** in Windows Settings), which lets you create symlinks without administrator rights. Then run the script.
+
+```powershell
+& "$HOME\.dotfiles\powershell\link-profile.ps1"
+```
+
+The script links the profile and `powershell.config.json`. An existing file is renamed to a `.bak` file next to it. Restart the terminal to load the linked files.
