@@ -32,12 +32,44 @@ Close the terminal and open it again, so that it can find the `git` command.
 
 [Generate SSH Key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent?platform=windows) and add it to GitHub [profile](https://github.com/settings/keys).
 
-Then clone this repo.
+### Save the SSH key passphrase
+
+The Windows SSH agent remembers your key, so you don't have to enter the passphrase for each push or pull.
+
+Open PowerShell as administrator (this step is the exception) and start the agent.
+
+```powershell
+Set-Service ssh-agent -StartupType Automatic
+```
+
+```powershell
+Start-Service ssh-agent
+```
+
+Close that window. In a normal terminal, add your key and enter the passphrase. Change the path if you gave the key another name.
+
+```powershell
+ssh-add "$HOME\.ssh\id_ed25519"
+```
+
+Git uses the agent once you [link the Git config](#link-the-git-config) after cloning, which points Git to the Windows version of SSH. The clone itself still asks for the passphrase.
+
+### Clone the repo
 
 ```powershell
 git clone git@github.com:devert/dotfiles-windows "$HOME\.dotfiles"
 cd "$HOME\.dotfiles"
 ```
+
+### Link the Git config
+
+Turn on Developer Mode (search for **Developer Mode** in Windows Settings), which lets you create symlinks without administrator rights. Then run the script.
+
+```powershell
+& "$HOME\.dotfiles\git\link-gitconfig.ps1"
+```
+
+An existing `.gitconfig` is renamed to a `.bak` file next to it.
 
 ## Install Scoop
 
@@ -55,23 +87,13 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
 ## Link the PowerShell profile and config
 
-Turn on Developer Mode (search for **Developer Mode** in Windows Settings), which lets you create symlinks without administrator rights. Then run the script.
+With Developer Mode still on, run the script.
 
 ```powershell
 & "$HOME\.dotfiles\powershell\link-profile.ps1"
 ```
 
 The script links the profile and `powershell.config.json`. An existing file is renamed to a `.bak` file next to it. Restart the terminal to load the linked files.
-
-## Link the Git config
-
-With Developer Mode still on, run the script.
-
-```powershell
-& "$HOME\.dotfiles\git\link-gitconfig.ps1"
-```
-
-An existing `.gitconfig` is renamed to a `.bak` file next to it.
 
 ## Install Claude
 
