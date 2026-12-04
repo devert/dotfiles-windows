@@ -12,6 +12,7 @@ Key remappings for [kanata](https://github.com/jtroo/kanata), defined in [`kanat
 | Hyper + T | Windows Terminal |
 | Hyper + B | Chrome |
 | Hyper + C | VS Code |
+| Hyper + G | Game mode (Raycast) |
 | Hyper + H, J, K, L | Left, Down, Up, Right arrow |
 
 ## Sequences
@@ -43,7 +44,7 @@ H, J, K and L send Windows Snap shortcuts. Maximize sends Alt+Space then X, whic
 
 ## Raycast hotkeys
 
-For the Hyper keys, kanata only sends key combinations. Raycast opens the apps, using hotkeys that you set in its settings: hold Caps Lock and press the key while Raycast records. The dotfiles do not store these hotkeys.
+For the Hyper keys, kanata only sends key combinations. Raycast opens the apps and runs commands, using hotkeys that you set in its settings: hold Caps Lock and press the key while Raycast records. The dotfiles do not store these hotkeys.
 
 ## Running programs
 
