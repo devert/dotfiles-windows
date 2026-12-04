@@ -111,6 +111,16 @@ The script installs apps with winget. The list is at the top of [`winget/install
 & "$HOME\.dotfiles\winget\install.ps1"
 ```
 
+## Remap keys with kanata
+
+[Kanata](https://github.com/jtroo/kanata) remaps keys. The script installs it with Scoop and starts it at sign-in.
+
+```powershell
+& "$HOME\.dotfiles\kanata\install.ps1"
+```
+
+See the [kanata README](kanata/README.md) for the key mappings and how to change them.
+
 ## Link the Claude Code settings
 
 With Developer Mode still on, run the script.

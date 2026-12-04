@@ -1,0 +1,114 @@
+;; Kanata key remappings. Guide: https://github.com/jtroo/kanata/blob/main/docs/config.adoc
+;; Emergency exit: hold the physical Left Ctrl + Space + Esc.
+
+(defcfg
+  ;; Let Hyper combine with keys that are not listed in defsrc.
+  process-unmapped-keys yes
+  ;; Lets sequences run programs. Needs the cmd_allowed build of kanata.
+  danger-enable-cmd yes
+  ;; There are no per-layer tray icons, so don't look for files named after layers.
+  icon-match-layer-name no
+  ;; No error pop-ups. Reloads still notify.
+  notify-error no
+)
+
+;; Every key that a layer below changes must be listed here.
+(defsrc
+  caps t b c o w f h j k l spc
+)
+
+(defvar
+  ;; Milliseconds before Caps Lock counts as held.
+  hold-ms 200
+)
+
+(defalias
+  ;; Ctrl+Shift+Alt+Win, plus the hyper layer.
+  hyper (multi lctl lsft lalt lmet (layer-while-held hyper))
+  ;; Tap for Esc. Hold, or press another key while holding, for Hyper.
+  caps (tap-hold-press $hold-ms $hold-ms esc @hyper)
+
+  ;; Raycast opens or switches to these apps, using hotkeys set in its settings.
+  ;; Raycast takes those keys before Windows records them, and kanata reports an error
+  ;; if it is still holding one, so each is sent as a quick tap with (macro ...).
+  ;; Give any new Raycast hotkey the same treatment.
+  terminal (macro t)
+  chrome   (macro b)
+  vscode   (macro c)
+  raycast  (macro spc)
+
+  ;; Starts a sequence. See defseq below.
+  open sldr
+
+  ;; Arrows, as in Vim. unmod lifts the Hyper modifiers while the arrow is down,
+  ;; so apps see a plain arrow. Right Shift and Right Ctrl still apply.
+  left  (unmod (lctl lsft lalt lmet) left)
+  down  (unmod (lctl lsft lalt lmet) down)
+  up    (unmod (lctl lsft lalt lmet) up)
+  right (unmod (lctl lsft lalt lmet) rght)
+
+  ;; The window layer applies to the next key only, if pressed within a second.
+  window (one-shot 1000 (layer-while-held window))
+
+  ;; Windows Snap (Win+arrow). unmod lifts the Hyper modifiers, and Right Win is used
+  ;; so that it works whether or not Caps Lock is still held.
+  snap-left  (unmod (lctl lsft lalt lmet) rmet left)
+  snap-right (unmod (lctl lsft lalt lmet) rmet rght)
+  snap-down  (unmod (lctl lsft lalt lmet) rmet down)
+  snap-up    (unmod (lctl lsft lalt lmet) rmet up)
+
+  ;; Win+Up would put a snapped window into a quarter, so use the window menu instead:
+  ;; Alt+Space, then X (Maximize on an English system). Right Alt, because Left Alt is
+  ;; among the modifiers being lifted. The pause lets the menu open.
+  maximize (macro
+    (unmod (lctl lsft lalt lmet) ralt spc)
+    50
+    (unmod (lctl lsft lalt lmet) x)
+  )
+)
+
+;; Each layer lists a key, then what it does. Keys not listed behave normally.
+(deflayermap (base)
+  caps @caps
+)
+
+;; Hyper + key. Other keys reach Windows with the Hyper modifiers.
+(deflayermap (hyper)
+  t   @terminal
+  b   @chrome
+  c   @vscode
+  o   @open
+  w   @window
+  h   @left
+  j   @down
+  k   @up
+  l   @right
+  spc @raycast
+)
+
+;; Hyper + W, then a key. Caps Lock can stay held or be released after W.
+(deflayermap (window)
+  h @snap-left
+  j @snap-down
+  k @snap-up
+  l @snap-right
+  f @maximize
+)
+
+;; Sequences: hold Hyper, tap O (open), release Caps Lock, then type a category and an app.
+;; Categories: b = browser. Apps without a category take one letter.
+;; To add one, list its keys here and give the same name an action below.
+(defseq
+  open-claude         (c)
+  open-browser-chrome (b c)
+  open-browser-edge   (b e)
+)
+
+;; Each sequence starts a program by its full path. Going through cmd.exe would be
+;; slower and would flash a console window.
+(defvirtualkeys
+  ;; Claude is a packaged app with a versioned install folder, so open it by its app ID.
+  open-claude         (cmd explorer.exe "shell:AppsFolder\Claude_pzs8sxrjxfjjc!Claude")
+  open-browser-chrome (cmd "C:\Program Files\Google\Chrome\Application\chrome.exe")
+  open-browser-edge   (cmd "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe")
+)
