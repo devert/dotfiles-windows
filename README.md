@@ -103,12 +103,20 @@ With Developer Mode still on, run the script.
 
 The script links the profile and `powershell.config.json`. An existing file is renamed to a `.bak` file next to it. Restart the terminal to load the linked files.
 
-## Install Claude
+## Install apps with WinGet
 
-With Developer Mode still on, run the script. It installs Claude Desktop, then links the Claude Code settings.
+The script installs apps with winget. The list is at the top of [`winget/install.ps1`](winget/install.ps1). Approve any installer prompts.
 
 ```powershell
-& "$HOME\.dotfiles\claude\install.ps1"
+& "$HOME\.dotfiles\winget\install.ps1"
+```
+
+## Link the Claude Code settings
+
+With Developer Mode still on, run the script.
+
+```powershell
+& "$HOME\.dotfiles\claude\link-settings.ps1"
 ```
 
 An existing `settings.json` is renamed to a `.bak` file next to it.
