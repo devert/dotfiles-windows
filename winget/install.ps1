@@ -12,6 +12,7 @@ $packages = @(
     'EpicGames.EpicGamesLauncher'
     'GOG.Galaxy'
     'XP8CLZL93F5Z4P' # NVIDIA App (Microsoft Store)
+    '9PFXXSHC64H3' # Raycast (Microsoft Store)
     'Valve.Steam'
     'Microsoft.VisualStudioCode'
     'VideoLAN.VLC'
