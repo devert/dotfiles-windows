@@ -23,6 +23,7 @@ Hold Caps Lock, tap O (open), release Caps Lock, then type a category and an app
 | Hyper + O, then C | Claude |
 | Hyper + O, then B, C | Chrome |
 | Hyper + O, then B, E | Edge |
+| Hyper + O, then B, F | Firefox |
 
 Sequences need no Raycast hotkeys. They start the program directly, so a browser that is already open gets a new window or tab.
 

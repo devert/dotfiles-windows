@@ -10,6 +10,7 @@ $packages = @(
     'Google.Chrome'
     'Anthropic.Claude'
     'EpicGames.EpicGamesLauncher'
+    'Mozilla.Firefox'
     'GOG.Galaxy'
     'XP8CLZL93F5Z4P' # NVIDIA App (Microsoft Store)
     '9PFXXSHC64H3' # Raycast (Microsoft Store)

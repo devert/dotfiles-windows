@@ -102,6 +102,7 @@
   open-claude         (c)
   open-browser-chrome (b c)
   open-browser-edge   (b e)
+  open-browser-firefox (b f)
 )
 
 ;; Each sequence starts a program by its full path. Going through cmd.exe would be
@@ -111,4 +112,5 @@
   open-claude         (cmd explorer.exe "shell:AppsFolder\Claude_pzs8sxrjxfjjc!Claude")
   open-browser-chrome (cmd "C:\Program Files\Google\Chrome\Application\chrome.exe")
   open-browser-edge   (cmd "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe")
+  open-browser-firefox (cmd "C:\Program Files\Mozilla Firefox\firefox.exe")
 )
