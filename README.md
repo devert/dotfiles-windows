@@ -121,6 +121,16 @@ The script installs apps with winget. The list is at the top of [`winget/install
 
 See the [kanata README](kanata/README.md) for the key mappings and how to change them.
 
+## Link the VS Code settings
+
+With Developer Mode still on, run the script.
+
+```powershell
+& "$HOME\.dotfiles\vscode\link-settings.ps1"
+```
+
+An existing `settings.json` is renamed to a `.bak` file next to it.
+
 ## Link the Claude Code settings
 
 With Developer Mode still on, run the script.
