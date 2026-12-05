@@ -111,6 +111,16 @@ The script installs apps with winget. The list is at the top of [`winget/install
 & "$HOME\.dotfiles\winget\install.ps1"
 ```
 
+## Speed up key repeat
+
+The script sets a 150 ms delay and a repeat every 15 ms, which is faster than Windows Settings allows. It uses the timing behind Filter Keys.
+
+```powershell
+& "$HOME\.dotfiles\windows\key-repeat.ps1"
+```
+
+To change the timing, edit the two values at the top of [`windows/key-repeat.ps1`](windows/key-repeat.ps1) and run it again. To go back to the ordinary Windows repeat, turn off **Filter keys** in **Settings > Accessibility > Keyboard**.
+
 ## Remap keys with kanata
 
 [Kanata](https://github.com/jtroo/kanata) remaps keys. The script installs it with Scoop and starts it at sign-in.
