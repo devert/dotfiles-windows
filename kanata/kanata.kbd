@@ -58,6 +58,13 @@
   )
 )
 
+;; Left Alt+Q closes the window (Alt+F4). Skipped when Ctrl or Shift is held, so
+;; Hyper+Q stays free.
+(defoverridesv2
+  ;; The last, empty list means no layer is excluded.
+  (lalt q) (lalt f4) (lctl rctl lsft rsft) ()
+)
+
 ;; Each layer lists a key, then what it does. Keys not listed behave normally.
 (deflayermap (base)
   caps @caps
