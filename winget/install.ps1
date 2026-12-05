@@ -7,6 +7,7 @@ $ErrorActionPreference = 'Stop'
 # Keep in alphabetical order by app name, not by the publisher in the package ID.
 $packages = @(
     '7zip.7zip'
+    'Amazon.Games'
     'Google.Chrome'
     'Anthropic.Claude'
     'ElectronicArts.EADesktop'
@@ -17,6 +18,7 @@ $packages = @(
     'Plex.Plex'
     '9PFXXSHC64H3' # Raycast (Microsoft Store)
     'Valve.Steam'
+    'Ubisoft.Connect'
     'Microsoft.VisualStudioCode'
     'VideoLAN.VLC'
 )
