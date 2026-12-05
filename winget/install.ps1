@@ -9,6 +9,7 @@ $packages = @(
     '7zip.7zip'
     'Google.Chrome'
     'Anthropic.Claude'
+    'ElectronicArts.EADesktop'
     'EpicGames.EpicGamesLauncher'
     'Mozilla.Firefox'
     'GOG.Galaxy'
