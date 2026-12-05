@@ -131,6 +131,20 @@ To change the timing, edit the two values at the top of [`windows/key-repeat.ps1
 
 See the [kanata README](kanata/README.md) for the key mappings and how to change them.
 
+## Stop Hyper from opening Copilot
+
+Windows reads Ctrl+Shift+Alt+Win, which kanata sends as Hyper, as the Office key. Pressed on their own, those keys open Microsoft 365 Copilot. The script turns that off.
+
+```powershell
+& "$HOME\.dotfiles\windows\disable-office-key.ps1"
+```
+
+To undo it, delete the registry key that the script adds.
+
+```powershell
+Remove-Item -LiteralPath 'HKCU:\Software\Classes\ms-officeapp\Shell' -Recurse
+```
+
 ## Link the VS Code settings
 
 With Developer Mode still on, run the script.
