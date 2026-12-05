@@ -14,7 +14,7 @@
 
 ;; Every key that a layer below changes must be listed here.
 (defsrc
-  caps t b c g o w f h j k l spc
+  caps o w f h j k l
 )
 
 (defvar
@@ -27,16 +27,6 @@
   hyper (multi lctl lsft lalt lmet (layer-while-held hyper))
   ;; Tap for Esc. Hold, or press another key while holding, for Hyper.
   caps (tap-hold-press $hold-ms $hold-ms esc @hyper)
-
-  ;; Raycast opens apps and runs commands, using hotkeys set in its settings.
-  ;; Raycast takes those keys before Windows records them, and kanata reports an error
-  ;; if it is still holding one, so each is sent as a quick tap with (macro ...).
-  ;; Give any new Raycast hotkey the same treatment.
-  terminal (macro t)
-  chrome   (macro b)
-  vscode   (macro c)
-  raycast  (macro spc)
-  gamemode (macro g)
 
   ;; Starts a sequence. See defseq below.
   open sldr
@@ -73,19 +63,15 @@
   caps @caps
 )
 
-;; Hyper + key. Other keys reach Windows with the Hyper modifiers.
+;; Hyper + key. Other keys reach Windows with the Hyper modifiers, so Raycast can use
+;; them as hotkeys without an entry here.
 (deflayermap (hyper)
-  t   @terminal
-  b   @chrome
-  c   @vscode
-  g   @gamemode
   o   @open
   w   @window
   h   @left
   j   @down
   k   @up
   l   @right
-  spc @raycast
 )
 
 ;; Hyper + W, then a key. Caps Lock can stay held or be released after W.

@@ -44,7 +44,7 @@ H, J, K and L send Windows Snap shortcuts. Maximize sends Alt+Space then X, whic
 
 ## Raycast hotkeys
 
-For the Hyper keys, kanata only sends key combinations. Raycast opens the apps and runs commands, using hotkeys that you set in its settings: hold Caps Lock and press the key while Raycast records. The dotfiles do not store these hotkeys.
+Raycast opens the apps and runs commands, using hotkeys that you set in its settings: hold Caps Lock and press the key while Raycast records. A new hotkey needs no change to the kanata config, but O, W, H, J, K and L are taken. The dotfiles do not store these hotkeys.
 
 ## Running programs
 
@@ -52,7 +52,7 @@ The config sets `danger-enable-cmd`, so it can run programs. Check changes to it
 
 ## Change the config
 
-- **Add a Hyper key:** list the key in `defsrc`, add an alias for it, then add the key and alias to the `hyper` layer.
+- **Add a kanata action to a Hyper key:** list the key in `defsrc`, add an alias for it, then add the key and alias to the `hyper` layer.
 - **Add a sequence:** add its keys under `defseq` and, under the same name in `defvirtualkeys`, the program it starts.
 - **Apply changes:** check the file with the command below, then choose **Reload config** from kanata's tray icon. Kanata notifies you about the reload. Error notifications are off, so run the check to see why a reload failed.
 
