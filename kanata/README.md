@@ -17,11 +17,12 @@ Key remappings for [kanata](https://github.com/jtroo/kanata), defined in [`kanat
 
 ## Sequences
 
-Hold Caps Lock, tap O (open), release Caps Lock, then type a category and an app (or just C for Claude), with no more than a second between keys.
+Hold Caps Lock, tap O (open), release Caps Lock, then type a category and an app (or just C for Claude or P for Plex), with no more than a second between keys.
 
 | Keys | Action |
 | --- | --- |
 | Hyper + O, then C | Claude |
+| Hyper + O, then P | Plex |
 | Hyper + O, then B, C | Chrome |
 | Hyper + O, then B, E | Edge |
 | Hyper + O, then B, F | Firefox |
