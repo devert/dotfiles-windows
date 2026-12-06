@@ -16,6 +16,7 @@ $packages = @(
     'GOG.Galaxy'
     '9WZDNCRFJ3TJ' # Netflix (Microsoft Store)
     'XP8CLZL93F5Z4P' # NVIDIA App (Microsoft Store)
+    'Playnite.Playnite'
     'Plex.Plex'
     '9PFXXSHC64H3' # Raycast (Microsoft Store)
     'Valve.Steam'
