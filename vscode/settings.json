@@ -38,6 +38,5 @@
 
     "workbench.colorTheme": "Monokai Pro",
     "workbench.iconTheme": "Monokai Pro Icons",
-    "workbench.activityBar.compact": true,
     "workbench.activityBar.location": "hidden"
 }
