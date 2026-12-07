@@ -15,6 +15,7 @@ Key remappings for [kanata](https://github.com/jtroo/kanata), defined in [`kanat
 | Hyper + G | Game mode (Raycast) |
 | Hyper + H, J, K, L | Left, Down, Up, Right arrow |
 | Left Alt + Q | Close window (Alt+F4) |
+| Left Alt + W | Close tab or document (Ctrl+W) |
 
 ## Sequences
 

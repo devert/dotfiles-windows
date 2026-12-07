@@ -58,11 +58,12 @@
   )
 )
 
-;; Left Alt+Q closes the window (Alt+F4). Skipped when Ctrl or Shift is held, so
-;; Hyper+Q stays free.
+;; Left Alt+Q closes the window (Alt+F4). Left Alt+W closes the tab or document (Ctrl+W).
+;; Skipped when Ctrl or Shift is held, so Hyper+Q and Hyper+W stay free.
 (defoverridesv2
   ;; The last, empty list means no layer is excluded.
   (lalt q) (lalt f4) (lctl rctl lsft rsft) ()
+  (lalt w) (lctl w) (lctl rctl lsft rsft) ()
 )
 
 ;; Each layer lists a key, then what it does. Keys not listed behave normally.
