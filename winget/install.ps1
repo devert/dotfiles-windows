@@ -8,6 +8,7 @@ $ErrorActionPreference = 'Stop'
 $packages = @(
     '7zip.7zip'
     'Amazon.Games'
+    'Brave.Brave'
     'Google.Chrome'
     'Anthropic.Claude'
     'ElectronicArts.EADesktop'
