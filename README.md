@@ -145,15 +145,15 @@ To undo it, delete the registry key that the script adds.
 Remove-Item -LiteralPath 'HKCU:\Software\Classes\ms-officeapp\Shell' -Recurse
 ```
 
-## Link the VS Code settings
+## Link the VS Code settings and keybindings
 
-With Developer Mode still on, run the script.
+With Developer Mode still on, run the script. It links `settings.json` and `keybindings.json`.
 
 ```powershell
 & "$HOME\.dotfiles\vscode\link-settings.ps1"
 ```
 
-An existing `settings.json` is renamed to a `.bak` file next to it.
+An existing `settings.json` or `keybindings.json` is renamed to a `.bak` file next to it.
 
 ## Link the Claude Code settings
 
