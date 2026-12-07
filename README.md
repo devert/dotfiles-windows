@@ -164,3 +164,11 @@ With Developer Mode still on, run the script.
 ```
 
 An existing `settings.json` is renamed to a `.bak` file next to it.
+
+## Install fonts
+
+Put the font files (`.ttf`, `.otf` or `.ttc`) in the `fonts\files` folder or any subfolder of it (the script creates `files` on first run), then run the script. Git ignores that folder, so the font files are never committed. The script installs them for your user only, so it needs no administrator rights. Programs that are already open may need a restart to show the new fonts.
+
+```powershell
+& "$HOME\.dotfiles\fonts\install.ps1"
+```
