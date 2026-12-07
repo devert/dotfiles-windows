@@ -14,7 +14,7 @@
 
 ;; Every key that a layer below changes must be listed here.
 (defsrc
-  caps o w f h j k l
+  caps o w f h j k l m
 )
 
 (defvar
@@ -58,6 +58,20 @@
   )
 )
 
+;; Left Alt+M minimizes the window: Alt+Space, then N (Minimize on an English system).
+;; Win+Down would restore a maximized window instead. Right Alt is used because Left Alt
+;; is being lifted, and the pause lets the menu open. Skipped when Ctrl or Shift is held.
+(defalias
+  minimize (switch
+    ((and lalt (not (or lctl rctl lsft rsft)))) (macro
+      (unmod (lalt) ralt spc)
+      50
+      (unmod (lalt) n)
+    ) break
+    () m break
+  )
+)
+
 ;; Left Alt+Q closes the window (Alt+F4). Left Alt+W closes the tab or document (Ctrl+W).
 ;; Skipped when Ctrl or Shift is held, so Hyper+Q and Hyper+W stay free.
 (defoverridesv2
@@ -69,6 +83,7 @@
 ;; Each layer lists a key, then what it does. Keys not listed behave normally.
 (deflayermap (base)
   caps @caps
+  m    @minimize
 )
 
 ;; Hyper + key. Other keys reach Windows with the Hyper modifiers, so Raycast can use
@@ -76,6 +91,7 @@
 (deflayermap (hyper)
   o   @open
   w   @window
+  m   m
   h   @left
   j   @down
   k   @up
