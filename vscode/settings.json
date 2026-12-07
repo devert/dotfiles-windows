@@ -3,8 +3,16 @@
     // Editor
     // -------------------------------------------------------------------------
 
+    "editor.fontFamily": "'JetBrains Mono NL', Consolas, 'Courier New', monospace",
+    "editor.fontWeight": 400,
     "editor.fontSize": 15,
     "terminal.integrated.fontSize": 15,
+    "terminal.integrated.lineHeight": 1.47,
+    "editor.letterSpacing": 0.2,
+    "editor.lineHeight": 22,
+    "editor.minimap.enabled": false,
+    "editor.snippetSuggestions": "top",
+    "editor.tabSize": 2,
 
     // -------------------------------------------------------------------------
     // Extensions
