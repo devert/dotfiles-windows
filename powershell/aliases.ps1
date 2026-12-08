@@ -25,8 +25,12 @@ function mkcd($path) { Set-Location -LiteralPath (New-Item -ItemType Directory -
 # A function that runs ". $PROFILE" would lose new functions when it returns.
 function reload { pwsh -NoLogo; exit }
 
-# List everything, including hidden and system files.
-function lsa { Get-ChildItem -Force @args }
+# Listings with eza, which scoop/install.ps1 installs.
+# The built-in ls alias would win over the function, so remove it first.
+Remove-Item Alias:ls -ErrorAction SilentlyContinue
+function ls { eza --all --group-directories-first @args }
+function lsa { eza --long --all --group-directories-first @args }
+function lt { eza --tree --group-directories-first @args }
 
 # Show what a command name runs.
 Set-Alias -Name which -Value Get-Command

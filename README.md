@@ -83,7 +83,7 @@ An existing `.gitconfig` is renamed to a `.bak` file next to it.
 
 [Scoop](https://scoop.sh/) is a package manager for command-line tools. It installs them in your user folder.
 
-The script installs Scoop, then [zoxide](https://github.com/ajeetdsouza/zoxide), which the PowerShell profile uses. The first command makes sure PowerShell can run local scripts.
+The script installs Scoop, then the command-line tools listed in [`scoop/install.ps1`](scoop/install.ps1). The first command makes sure PowerShell can run local scripts.
 
 ```powershell
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser

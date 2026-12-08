@@ -15,12 +15,17 @@ else {
     }
 }
 
-if (Get-Command zoxide -ErrorAction SilentlyContinue) {
-    Write-Host 'zoxide is already installed.'
-}
-else {
-    scoop install zoxide
-    if (-not (Get-Command zoxide -ErrorAction SilentlyContinue)) {
-        throw 'zoxide did not install. See the messages above.'
+# Each name is both the Scoop package and the command it provides.
+$tools = 'eza', 'zoxide'
+
+foreach ($tool in $tools) {
+    if (Get-Command $tool -ErrorAction SilentlyContinue) {
+        Write-Host "$tool is already installed."
+        continue
+    }
+
+    scoop install $tool
+    if (-not (Get-Command $tool -ErrorAction SilentlyContinue)) {
+        throw "$tool did not install. See the messages above."
     }
 }
