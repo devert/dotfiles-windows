@@ -35,6 +35,7 @@ function lt { eza --tree --group-directories-first @args }
 # Show what a command name runs.
 Set-Alias -Name which -Value Get-Command
 
+
 # --- Programs ---
 
 # Open a folder in File Explorer, or a file in its default app.
