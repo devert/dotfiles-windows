@@ -20,6 +20,7 @@ $packages = @(
     'Playnite.Playnite'
     'Plex.Plex'
     '9PFXXSHC64H3' # Raycast (Microsoft Store)
+    'RockstarGames.Launcher'
     'Valve.Steam'
     'Ubisoft.Connect'
     'Microsoft.VisualStudioCode'
