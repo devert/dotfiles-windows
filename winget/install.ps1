@@ -22,6 +22,7 @@ $packages = @(
     '9PFXXSHC64H3' # Raycast (Microsoft Store)
     'RockstarGames.Launcher'
     'Valve.Steam'
+    '9N1SV6841F0B' # Tubi (Microsoft Store)
     'Ubisoft.Connect'
     'Microsoft.VisualStudioCode'
     'VideoLAN.VLC'
