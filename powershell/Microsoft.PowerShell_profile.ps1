@@ -47,5 +47,12 @@ Set-PSReadLineKeyHandler -Chord Ctrl+r -BriefDescription FzfHistory -ScriptBlock
     }
 }
 
+# Ctrl+K clears the screen and scrollback like `clear`, keeping what is already typed.
+Set-PSReadLineKeyHandler -Chord Ctrl+k -BriefDescription ClearHost -ScriptBlock {
+    Clear-Host
+    # Redraw the prompt and input on the first row.
+    [Microsoft.PowerShell.PSConsoleReadLine]::InvokePrompt($null, 0)
+}
+
 # Color folder names in listings without the default blue background.
 $PSStyle.FileInfo.Directory = "`e[34;1m"
