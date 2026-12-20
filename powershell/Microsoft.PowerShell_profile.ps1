@@ -26,5 +26,26 @@ function Get-CachedInit([string]$Name, [scriptblock]$Generate) {
 # Use the repo path: $PSScriptRoot is the folder of the profile symlink, not of this file.
 . "$HOME\.dotfiles\powershell\aliases.ps1"
 
+# Ctrl+R searches command history with fzf, starting from what is already typed.
+Set-PSReadLineKeyHandler -Chord Ctrl+r -BriefDescription FzfHistory -ScriptBlock {
+    $line = $cursor = $null
+    [Microsoft.PowerShell.PSConsoleReadLine]::GetBufferState([ref]$line, [ref]$cursor)
+
+    # Newest first, without repeats.
+    $history = [string[]][Microsoft.PowerShell.PSConsoleReadLine]::GetHistoryItems().CommandLine
+    [array]::Reverse($history)
+    $seen = [Collections.Generic.HashSet[string]]::new()
+    $history = $history.Where({ $seen.Add($_) })
+
+    # Separate entries with NUL so that multiline commands stay in one piece.
+    $selected = ($history -join "`0") | fzf --read0 --scheme=history --height=40% --reverse "--query=$line"
+
+    [Microsoft.PowerShell.PSConsoleReadLine]::InvokePrompt()
+    if ($selected) {
+        [Microsoft.PowerShell.PSConsoleReadLine]::RevertLine()
+        [Microsoft.PowerShell.PSConsoleReadLine]::Insert(($selected -join "`n").TrimEnd())
+    }
+}
+
 # Color folder names in listings without the default blue background.
 $PSStyle.FileInfo.Directory = "`e[34;1m"

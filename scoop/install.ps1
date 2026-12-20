@@ -16,7 +16,7 @@ else {
 }
 
 # Each name is both the Scoop package and the command it provides.
-$tools = 'eza', 'starship', 'zoxide'
+$tools = 'eza', 'fzf', 'starship', 'zoxide'
 
 foreach ($tool in $tools) {
     if (Get-Command $tool -ErrorAction SilentlyContinue) {
